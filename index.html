@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>田中工務店 | 地域に根ざした家づくり</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+      color: #333;
+      background: #fff;
+    }
+
+    /* ヘッダー */
+    header {
+      background: #fff;
+      border-bottom: 2px solid #c8a96e;
+      padding: 16px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #5a3e1b;
+      letter-spacing: 0.05em;
+    }
+
+    nav a {
+      color: #5a3e1b;
+      text-decoration: none;
+      margin-left: 28px;
+      font-size: 14px;
+      letter-spacing: 0.05em;
+    }
+
+    nav a:hover { color: #c8a96e; }
+
+    /* ヒーロー（パララックス） */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 100px 40px;
+      text-align: center;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: -30%;
+      /* ※実際の写真に差し替えてください */
+      background: repeating-linear-gradient(
+        45deg,
+        #f0e4cc,
+        #f0e4cc 14px,
+        #dfd0b0 14px,
+        #dfd0b0 28px
+      );
+      z-index: 0;
+      will-change: transform;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(253, 246, 236, 0.78);
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      color: #5a3e1b;
+      line-height: 1.5;
+      margin-bottom: 20px;
+      letter-spacing: 0.1em;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #7a6040;
+      line-height: 2;
+      margin-bottom: 40px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #c8a96e;
+      color: #fff;
+      padding: 16px 40px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 16px;
+      letter-spacing: 0.1em;
+      transition: background 0.3s;
+    }
+
+    .btn:hover { background: #a88850; }
+
+    /* セクション共通 */
+    section {
+      padding: 80px 40px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 28px;
+      color: #5a3e1b;
+      text-align: center;
+      margin-bottom: 12px;
+      letter-spacing: 0.1em;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: #c8a96e;
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      margin-bottom: 48px;
+    }
+
+    /* 私たちについて */
+    .about-text {
+      font-size: 16px;
+      line-height: 2.2;
+      color: #555;
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 48px;
+    }
+
+    .values {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+    }
+
+    .value-card {
+      background: #fdf6ec;
+      border-left: 4px solid #c8a96e;
+      padding: 24px 28px;
+      width: 260px;
+      border-radius: 4px;
+    }
+
+    .value-card h3 {
+      font-size: 16px;
+      color: #5a3e1b;
+      margin-bottom: 10px;
+    }
+
+    .value-card p {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.8;
+    }
+
+    /* サービス */
+    .services-bg { background: #fafafa; }
+
+    .services {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .service-card {
+      background: #fff;
+      border: 1px solid #e8dcc8;
+      border-radius: 6px;
+      padding: 32px 24px;
+      width: 240px;
+      text-align: center;
+    }
+
+    .service-icon {
+      font-size: 36px;
+      margin-bottom: 16px;
+    }
+
+    .service-card h3 {
+      font-size: 16px;
+      color: #5a3e1b;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      font-size: 13px;
+      color: #888;
+      line-height: 1.8;
+    }
+
+    /* ========== 施工事例スライダー ========== */
+    .works-bg { background: #fff; }
+
+    .slider-wrap {
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(90, 62, 27, 0.1);
+    }
+
+    .slides {
+      display: flex;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      /* ※実際の写真に差し替えてください */
+      background: repeating-linear-gradient(
+        45deg,
+        #f0e4cc,
+        #f0e4cc 14px,
+        #dfd0b0 14px,
+        #dfd0b0 28px
+      );
+      color: #7a5c30;
+    }
+
+    .slide-icon { font-size: 52px; }
+
+    .slide-title {
+      font-size: 18px;
+      font-weight: bold;
+      letter-spacing: 0.05em;
+    }
+
+    .slide-desc {
+      font-size: 13px;
+      opacity: 0.85;
+      letter-spacing: 0.08em;
+    }
+
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.88);
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+      color: #5a3e1b;
+      transition: background 0.2s, transform 0.2s;
+      z-index: 10;
+    }
+
+    .slider-btn:hover {
+      background: #fff;
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .slider-btn.prev { left: 14px; }
+    .slider-btn.next { right: 14px; }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ddd;
+      cursor: pointer;
+      border: none;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .dot.active {
+      background: #c8a96e;
+      transform: scale(1.3);
+    }
+
+    /* ========== スクロールアニメーション ========== */
+    [data-animate] {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+      transition-delay: calc(var(--delay, 0) * 120ms);
+    }
+
+    [data-animate].visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* お問い合わせ */
+    .contact-bg { background: #5a3e1b; }
+
+    .contact-bg section { text-align: center; }
+    .contact-bg .section-title { color: #fff; }
+    .contact-bg .section-sub { color: #c8a96e; }
+
+    .contact-bg p {
+      color: #e8dcc8;
+      font-size: 16px;
+      line-height: 2;
+      margin-bottom: 32px;
+    }
+
+    .contact-info {
+      font-size: 28px;
+      color: #fff;
+      font-weight: bold;
+      margin-bottom: 8px;
+      letter-spacing: 0.1em;
+    }
+
+    .contact-hours {
+      font-size: 13px;
+      color: #c8a96e;
+      margin-bottom: 32px;
+    }
+
+    .btn-light {
+      display: inline-block;
+      background: #fff;
+      color: #5a3e1b;
+      padding: 16px 40px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: bold;
+      letter-spacing: 0.1em;
+      transition: background 0.3s;
+    }
+
+    .btn-light:hover { background: #fdf6ec; }
+
+    /* フッター */
+    footer {
+      background: #3d2a0f;
+      color: #a89070;
+      text-align: center;
+      padding: 24px;
+      font-size: 13px;
+    }
+
+    /* レスポンシブ */
+    @media (max-width: 600px) {
+      header { padding: 14px 20px; }
+      nav a { margin-left: 14px; font-size: 12px; }
+      .hero h1 { font-size: 28px; }
+      .hero p { font-size: 15px; }
+      section { padding: 60px 20px; }
+      .slide { height: 220px; }
+      .slide-icon { font-size: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">田中工務店</div>
+    <nav>
+      <a href="#about">私たちについて</a>
+      <a href="#services">サービス</a>
+      <a href="#works">施工事例</a>
+      <a href="#contact">お問い合わせ</a>
+    </nav>
+  </header>
+
+  <!-- ヒーロー（パララックス） -->
+  <div class="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>家族に、地域に、<br>正直な家づくり。</h1>
+      <p>
+        創業30年。ひとつひとつの家と、<br>
+        そこに住む人のことを大切に考えてきました。
+      </p>
+      <a href="#contact" class="btn">まずはご相談ください</a>
+    </div>
+  </div>
+
+  <!-- 私たちについて -->
+  <div id="about">
+    <section>
+      <p class="section-title" data-animate>私たちについて</p>
+      <p class="section-sub" data-animate style="--delay:1">ABOUT US</p>
+      <p class="about-text" data-animate style="--delay:2">
+        田中工務店は、○○県○○市で30年にわたり地域の皆さまの家づくりをお手伝いしてきました。<br>
+        大手ハウスメーカーにはできない、顔の見える関係と丁寧な対話を大切にしています。<br>
+        「この人に頼んでよかった」と思っていただけることが、私たちの一番の喜びです。
+      </p>
+      <div class="values">
+        <div class="value-card" data-animate style="--delay:1">
+          <h3>正直な見積もり</h3>
+          <p>わかりにくい費用はありません。納得いくまで一緒に確認します。</p>
+        </div>
+        <div class="value-card" data-animate style="--delay:2">
+          <h3>地域密着30年</h3>
+          <p>地元の気候・風土を知り尽くした施工で、長く安心して住める家を。</p>
+        </div>
+        <div class="value-card" data-animate style="--delay:3">
+          <h3>アフターも続く縁</h3>
+          <p>引き渡し後も気軽に連絡ください。ずっとそばにいます。</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- サービス -->
+  <div class="services-bg" id="services">
+    <section>
+      <p class="section-title" data-animate>サービス</p>
+      <p class="section-sub" data-animate style="--delay:1">SERVICES</p>
+      <div class="services">
+        <div class="service-card" data-animate style="--delay:1">
+          <div class="service-icon">🏠</div>
+          <h3>新築工事</h3>
+          <p>ご家族の暮らしに合わせたプランニングから施工まで一貫してお任せください。</p>
+        </div>
+        <div class="service-card" data-animate style="--delay:2">
+          <div class="service-icon">🔨</div>
+          <h3>リフォーム</h3>
+          <p>小さな修繕から大規模な改修まで。住みながらできる工事もご相談ください。</p>
+        </div>
+        <div class="service-card" data-animate style="--delay:3">
+          <div class="service-icon">🔧</div>
+          <h3>メンテナンス</h3>
+          <p>雨漏り・外壁・水回りなど、気になることは何でも声をかけてください。</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 施工事例スライダー -->
+  <div class="works-bg" id="works">
+    <section>
+      <p class="section-title" data-animate>施工事例</p>
+      <p class="section-sub" data-animate style="--delay:1">WORKS</p>
+      <div class="slider-wrap" data-animate style="--delay:2">
+        <div class="slides" id="slides">
+          <div class="slide">
+            <div class="slide-icon">🏠</div>
+            <div class="slide-title">○○市 N様邸 新築工事</div>
+            <div class="slide-desc">延床面積 120㎡ / 木造2階建て</div>
+          </div>
+          <div class="slide">
+            <div class="slide-icon">🔨</div>
+            <div class="slide-title">△△市 K様邸 全面リフォーム</div>
+            <div class="slide-desc">築30年 / キッチン・浴室・内装刷新</div>
+          </div>
+          <div class="slide">
+            <div class="slide-icon">🏡</div>
+            <div class="slide-title">○○市 T様邸 新築工事</div>
+            <div class="slide-desc">延床面積 98㎡ / 平屋建て</div>
+          </div>
+          <div class="slide">
+            <div class="slide-icon">🔧</div>
+            <div class="slide-title">△△市 M様邸 外壁・屋根改修</div>
+            <div class="slide-desc">築20年 / 外壁塗装・屋根葺き替え</div>
+          </div>
+        </div>
+        <button class="slider-btn prev" id="prev">&#10094;</button>
+        <button class="slider-btn next" id="next">&#10095;</button>
+      </div>
+      <div class="dots" id="dots">
+        <button class="dot active"></button>
+        <button class="dot"></button>
+        <button class="dot"></button>
+        <button class="dot"></button>
+      </div>
+    </section>
+  </div>
+
+  <!-- お問い合わせ -->
+  <div class="contact-bg" id="contact">
+    <section>
+      <p class="section-title">お問い合わせ</p>
+      <p class="section-sub">CONTACT</p>
+      <p>
+        「こんなこと聞いていいのかな」という小さな疑問でも大歓迎です。<br>
+        まずはお気軽にお電話またはメールでご連絡ください。
+      </p>
+      <p class="contact-info">📞 000-0000-0000</p>
+      <p class="contact-hours">受付時間 9:00〜18:00（土日祝除く）</p>
+      <a href="mailto:info@tanaka-koumuten.jp" class="btn-light">メールで問い合わせる</a>
+    </section>
+  </div>
+
+  <footer>
+    <p>&copy; 2024 田中工務店 All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // ========== パララックス ==========
+    const heroBg = document.getElementById('heroBg');
+    window.addEventListener('scroll', () => {
+      heroBg.style.transform = `translateY(${window.scrollY * 0.4}px)`;
+    }, { passive: true });
+
+    // ========== スライダー ==========
+    const slidesEl = document.getElementById('slides');
+    const dots = document.querySelectorAll('.dot');
+    const total = dots.length;
+    let current = 0;
+    let timer;
+
+    function goTo(index) {
+      current = (index + total) % total;
+      slidesEl.style.transform = `translateX(-${current * 100}%)`;
+      dots.forEach((d, i) => d.classList.toggle('active', i === current));
+    }
+
+    function startAuto() {
+      timer = setInterval(() => goTo(current + 1), 4000);
+    }
+
+    function resetAuto() {
+      clearInterval(timer);
+      startAuto();
+    }
+
+    document.getElementById('prev').addEventListener('click', () => { goTo(current - 1); resetAuto(); });
+    document.getElementById('next').addEventListener('click', () => { goTo(current + 1); resetAuto(); });
+    dots.forEach((d, i) => d.addEventListener('click', () => { goTo(i); resetAuto(); }));
+
+    startAuto();
+
+    // ========== スクロールアニメーション ==========
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('[data-animate]').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
